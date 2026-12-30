@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="LevelDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/level_def.gd" id="1_level_def"]
+
+[resource]
+script = ExtResource("1_level_def")
+id = "level_1"
+order = 1
+display_name = "第一页 · 贴纸初试"
+subtitle = "1 页 5 房 · 精英橡皮擦"
+description = "带着新手引导熟悉贴、撕、叠、擦。敌人更弱，第 5 房由精英橡皮擦把守。"
+pages = 1
+hp_multiplier = 0.8
+damage_multiplier = 0.8
+enemy_count_bonus = -1
+special_room_kind = "elite"
+unlock_sticker = "dot"
+required_level = ""
+tutorial = true
+color = Color(0.3, 0.7, 0.45, 1)

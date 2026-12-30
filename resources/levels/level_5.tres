@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="LevelDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/level_def.gd" id="1_level_def"]
+
+[resource]
+script = ExtResource("1_level_def")
+id = "level_5"
+order = 5
+display_name = "第五页 · 涂改液沼泽"
+subtitle = "2 页 10 房 · 涂改液巨魔 · 挑战关"
+description = "涂改液巨魔坐镇第 5 房：扇形涂改液弹幕会拖慢脚步，地面白池持续侵蚀，还会召唤修正带小怪。绕开白池再反击。"
+pages = 2
+hp_multiplier = 1.45
+damage_multiplier = 1.25
+enemy_count_bonus = 1
+special_room_kind = "boss"
+boss_id = "whiteout"
+unlock_sticker = ""
+required_level = "level_4"
+tutorial = false
+color = Color(0.16, 0.56, 0.72, 1)

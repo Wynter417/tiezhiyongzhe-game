@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="StickerDef" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/sticker_def.gd" id="1_sticker_def"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/stickers/sticker_fire.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_sticker_def")
+id = "fire"
+display_name = "火焰贴纸"
+slot = "hand"
+shape = "round"
+thickness = 1
+stickiness = 0
+edge = 1
+durability = 3
+glue_cost = 1
+top_active = "fireball"
+bottom_passive = "burn"
+color = Color(1, 0.42, 0.29, 1)
+icon = ExtResource("2_icon")

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="StickerDef" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/sticker_def.gd" id="1_sticker_def"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/stickers/sticker_magnet.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_sticker_def")
+id = "magnet"
+display_name = "磁铁贴纸"
+slot = "back"
+shape = "round"
+thickness = 2
+stickiness = 2
+edge = 0
+durability = 2
+glue_cost = 2
+top_active = "magnet_pull"
+bottom_passive = "glue_magnet"
+color = Color(0.88, 0.27, 0.42, 1)
+icon = ExtResource("2_icon")

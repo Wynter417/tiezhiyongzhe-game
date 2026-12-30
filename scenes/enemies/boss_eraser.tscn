@@ -1,0 +1,64 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/enemy_base.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/enemies/boss_eraser.gd" id="2_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/boss_eraser_0.png" id="e_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/boss_eraser_1.png" id="e_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/boss_eraser_2.png" id="e_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/boss_eraser_3.png" id="e_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/boss_eraser_4.png" id="e_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/boss_eraser_5.png" id="e_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/boss_eraser_6.png" id="e_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/boss_eraser_7.png" id="e_7"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_boss_eraser"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("e_0")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("e_1")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("e_2")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("e_3")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("e_4")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("e_5")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("e_6")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("e_7")
+}],
+"loop": true,
+"name": &"default",
+"speed": 9.0
+}]
+
+[node name="BossEraser" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+
+[node name="Visual" parent="." index="1"]
+visible = false
+polygon = PackedVector2Array(22, -14, -18, -14, -24, -8, -24, 12, 18, 12, 24, 6, 24, -8)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+scale = Vector2(1, 1)
+sprite_frames = SubResource("SpriteFrames_boss_eraser")
+animation = &"default"
+autoplay = "default"

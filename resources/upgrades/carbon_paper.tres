@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/upgrade_def.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "carbon_paper"
+display_name = "复写纸"
+description = "一式两份：给敌人贴贴纸时，25% 概率额外多贴 1 层。"
+rarity = "rare"
+weight = 6.0
+kind = "one_shot"
+effect_id = "carbon_paper"

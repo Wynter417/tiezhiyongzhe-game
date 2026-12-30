@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="StickerDef" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/sticker_def.gd" id="1_sticker_def"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/stickers/sticker_board.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_sticker_def")
+id = "board"
+display_name = "纸板贴纸"
+slot = "back"
+shape = "square"
+thickness = 2
+stickiness = 0
+edge = 0
+durability = 2
+glue_cost = 2
+top_active = "shield"
+bottom_passive = "thick_armor"
+color = Color(0.69, 0.54, 0.41, 1)
+icon = ExtResource("2_icon")

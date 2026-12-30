@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="LevelDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/level_def.gd" id="1_level_def"]
+
+[resource]
+script = ExtResource("1_level_def")
+id = "level_8"
+order = 8
+display_name = "第八页 · 终极文具轮战"
+subtitle = "3 页 15 房 · 三 Boss 轮战 · 挑战关"
+description = "终极考验：三页的第 5 房依次轮战涂改液巨魔、订书机重锤与胶带旋涡（每局顺序随机），敌人更多更硬。"
+pages = 3
+hp_multiplier = 1.9
+damage_multiplier = 1.55
+enemy_count_bonus = 2
+special_room_kind = "boss"
+boss_id = "eraser"
+boss_rotation = PackedStringArray("whiteout", "stapler", "tape")
+unlock_sticker = ""
+required_level = "level_7"
+tutorial = false
+color = Color(0.78, 0.26, 0.2, 1)

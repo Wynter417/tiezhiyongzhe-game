@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="LevelDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/level_def.gd" id="1_level_def"]
+
+[resource]
+script = ExtResource("1_level_def")
+id = "level_2"
+order = 2
+display_name = "第二页 · 橡皮擦走廊"
+subtitle = "1 页 5 房 · 橡皮擦大王"
+description = "橡皮擦大王坐镇第 5 房，会优先擦掉你最厚槽的顶层贴纸——注意顶层与底层的取舍。"
+pages = 1
+hp_multiplier = 1
+damage_multiplier = 1
+enemy_count_bonus = 0
+special_room_kind = "boss"
+unlock_sticker = "heavy"
+required_level = "level_1"
+tutorial = false
+color = Color(0.24, 0.58, 0.84, 1)

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/upgrade_def.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "glue_recycle"
+display_name = "胶水回收"
+description = "回收撕下的残胶：每次撕下顶层贴纸时返还 1 点胶水。"
+rarity = "common"
+weight = 10.0
+kind = "one_shot"
+effect_id = "glue_recycle"

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/upgrade_def.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "double_sided_tape"
+display_name = "双面胶"
+description = "正反两面都有粘性：贴贴纸的胶水消耗 -1（最低为 0）。"
+rarity = "rare"
+weight = 6.0
+kind = "one_shot"
+effect_id = "double_sided_tape"

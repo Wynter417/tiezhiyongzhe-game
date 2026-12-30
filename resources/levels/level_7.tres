@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="LevelDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/level_def.gd" id="1_level_def"]
+
+[resource]
+script = ExtResource("1_level_def")
+id = "level_7"
+order = 7
+display_name = "第七页 · 胶带漩涡"
+subtitle = "3 页 15 房 · 胶带旋涡 · 挑战关"
+description = "胶带旋涡不断甩出螺旋胶带弹幕，还会在地面留下粘带圈拖住你。三阶段双向螺旋加短时加速，走位别停。"
+pages = 3
+hp_multiplier = 1.75
+damage_multiplier = 1.45
+enemy_count_bonus = 1
+special_room_kind = "boss"
+boss_id = "tape"
+unlock_sticker = ""
+required_level = "level_6"
+tutorial = false
+color = Color(0.18, 0.62, 0.55, 1)

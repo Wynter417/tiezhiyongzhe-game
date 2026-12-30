@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/upgrade_def.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "eraser_head"
+display_name = "橡皮擦头"
+description = "贴上小橡皮擦头：拍击可以直接擦掉命中的敌方子弹。"
+rarity = "common"
+weight = 10.0
+kind = "one_shot"
+effect_id = "eraser_head"

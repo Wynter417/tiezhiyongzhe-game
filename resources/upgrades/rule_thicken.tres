@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/upgrade_def.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "rule_thicken"
+display_name = "页面规则·加厚"
+description = "本页规则：敌人生命倍率 +15%，本页后续普通房敌人数量 -2（最少 2 只），翻页后重置。"
+rarity = "page_rule"
+weight = 4.0
+kind = "one_shot"
+effect_id = "rule_thicken"

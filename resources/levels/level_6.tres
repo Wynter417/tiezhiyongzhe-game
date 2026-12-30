@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="LevelDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/level_def.gd" id="1_level_def"]
+
+[resource]
+script = ExtResource("1_level_def")
+id = "level_6"
+order = 6
+display_name = "第六页 · 订书机要塞"
+subtitle = "2 页 10 房 · 订书机重锤 · 挑战关"
+description = "订书机重锤的直线冲压要提前让开红带，天降钉雨会追着落点砸下；二阶段装甲合拢减伤，抓它撞墙硬直时猛攻。"
+pages = 2
+hp_multiplier = 1.6
+damage_multiplier = 1.35
+enemy_count_bonus = 1
+special_room_kind = "boss"
+boss_id = "stapler"
+unlock_sticker = ""
+required_level = "level_5"
+tutorial = false
+color = Color(0.56, 0.44, 0.32, 1)

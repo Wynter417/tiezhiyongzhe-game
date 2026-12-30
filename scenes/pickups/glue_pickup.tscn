@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_glue"]
+radius = 12.0
+
+[node name="GluePickup" type="Area2D"]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_glue")
+
+[node name="Outline" type="Polygon2D" parent="."]
+color = Color(0.13, 0.12, 0.22, 1)
+polygon = PackedVector2Array(0, -15, 11, 2, 10, 12, -10, 12, -11, 2)
+
+[node name="WhiteBorder" type="Polygon2D" parent="."]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(0, -13, 9.5, 2, 8.5, 10.5, -8.5, 10.5, -9.5, 2)
+
+[node name="Visual" type="Polygon2D" parent="."]
+color = Color(0.24, 0.68, 0.96, 1)
+polygon = PackedVector2Array(0, -10, 7, 2, 6.5, 8, -6.5, 8, -7, 2)

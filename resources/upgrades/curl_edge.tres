@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/upgrade_def.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "curl_edge"
+display_name = "翘边"
+description = "边角微微翘起：拍击冷却缩短 10%，出手更利落。"
+rarity = "common"
+weight = 10.0
+kind = "stackable"
+effect_id = "curl_edge"

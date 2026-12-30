@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/upgrade_def.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "static_cling"
+display_name = "静电贴"
+description = "靠静电吸附不留残胶：贴纸层数造成的移速降低效果减半。"
+rarity = "rare"
+weight = 6.0
+kind = "one_shot"
+effect_id = "static_cling"

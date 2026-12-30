@@ -1,0 +1,44 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/enemy_base.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/enemies/ink_blob.gd" id="2_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ink_blob_0.png" id="e_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ink_blob_1.png" id="e_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ink_blob_2.png" id="e_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ink_blob_3.png" id="e_3"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ink_blob"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("e_0")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("e_1")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("e_2")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("e_3")
+}],
+"loop": true,
+"name": &"default",
+"speed": 6.0
+}]
+
+[node name="InkBlob" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+
+[node name="Visual" parent="." index="1"]
+visible = false
+polygon = PackedVector2Array(16, 2, 12, 12, 0, 16, -12, 12, -16, 2, -11, -10, 0, -14, 11, -10)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+scale = Vector2(1.00, 1.00)
+sprite_frames = SubResource("SpriteFrames_ink_blob")
+animation = &"default"
+autoplay = "default"

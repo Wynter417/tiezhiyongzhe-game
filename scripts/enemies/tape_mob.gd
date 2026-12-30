@@ -1,0 +1,138 @@
+extends "res://scripts/enemies/enemy_base.gd"
+## 胶带怪：远程吐胶带弹，640 HP，射击 CD 1.5s；状态机 MOVE -> AIM -> SPIT -> COOLDOWN。
+
+enum State {
+	MOVE,
+	AIM,
+	SPIT,
+	COOLDOWN,
+}
+
+const MAX_HP_VALUE: float = 640.0
+const BASE_MOVE_SPEED: float = 75.0
+const SHOOT_COOLDOWN: float = 1.5
+const AIM_TIME: float = 0.3
+const SPIT_DURATION: float = 0.1
+const ATTACK_RANGE: float = 440.0
+const KEEP_DISTANCE_MIN: float = 150.0
+const KEEP_DISTANCE_MAX: float = 290.0
+
+@export var bullet_speed: float = 260.0
+@export var bullet_damage: float = 1.0
+
+var ai_state: State = State.MOVE
+var shots_fired: int = 0
+
+var _state_time_left: float = 0.0
+var _shoot_cd_remaining: float = 0.0
+var _aim_dir: Vector2 = Vector2.LEFT
+
+func _ready() -> void:
+	max_hp = MAX_HP_VALUE
+	speed = BASE_MOVE_SPEED
+	contact_damage = 1.0
+	glue_value = 2
+	body_radius = 24.0
+	visual_color = Color("#f4d35e")
+	super._ready()
+	_shoot_cd_remaining = SHOOT_COOLDOWN
+	_change_state(State.MOVE)
+
+func _physics_process(delta: float) -> void:
+	if is_dead():
+		return
+	_update_status_timers(delta)
+	if is_dead():
+		return
+
+	_shoot_cd_remaining = maxf(0.0, _shoot_cd_remaining - delta)
+	var player_node: Node2D = _get_player_node()
+	var ai_velocity: Vector2 = Vector2.ZERO
+
+	if not is_rooted() and not is_stunned():
+		match ai_state:
+			State.MOVE:
+				ai_velocity = _compute_spacing_velocity(player_node)
+				if _shoot_cd_remaining <= AIM_TIME and _is_player_in_range(player_node, ATTACK_RANGE):
+					_change_state(State.AIM)
+
+			State.AIM:
+				_state_time_left = maxf(0.0, _state_time_left - delta)
+				if player_node != null:
+					var aim: Vector2 = player_node.global_position - global_position
+					if aim.length_squared() > 0.01:
+						_aim_dir = aim.normalized()
+				if _state_time_left <= 0.0:
+					_change_state(State.SPIT)
+
+			State.SPIT:
+				_spit_tape_bullet()
+				_shoot_cd_remaining = SHOOT_COOLDOWN
+				_change_state(State.COOLDOWN)
+
+			State.COOLDOWN:
+				ai_velocity = _compute_spacing_velocity(player_node) * 0.5
+				if _shoot_cd_remaining <= AIM_TIME and _is_player_in_range(player_node, ATTACK_RANGE):
+					_change_state(State.AIM)
+
+	velocity = ai_velocity + _knockback
+	_knockback = _knockback.move_toward(Vector2.ZERO, KNOCKBACK_DECAY * delta)
+	move_and_slide()
+
+func _change_state(new_state: State) -> void:
+	ai_state = new_state
+	match new_state:
+		State.MOVE:
+			_state_time_left = 0.0
+		State.AIM:
+			_state_time_left = AIM_TIME
+		State.SPIT:
+			_state_time_left = SPIT_DURATION
+		State.COOLDOWN:
+			_state_time_left = SHOOT_COOLDOWN
+
+func _spit_tape_bullet() -> void:
+	shots_fired += 1
+	if not is_inside_tree():
+		return
+	var container: Node = get_tree().get_first_node_in_group("projectile_container")
+	if container == null:
+		container = get_parent() if get_parent() != null else get_tree().root
+	if container == null:
+		return
+	var bullet: Area2D = BulletScene.instantiate() as Area2D
+	if bullet == null:
+		return
+	container.add_child(bullet)
+	var dir: Vector2 = _aim_dir.normalized() if _aim_dir != Vector2.ZERO else Vector2.LEFT
+	bullet.global_position = global_position + dir * (body_radius + 10.0)
+	if bullet.has_method("setup"):
+		bullet.call("setup", dir, bullet_damage, bullet_speed)
+	bullet.set("damage", bullet_damage)
+	var visual: Polygon2D = bullet.get_node_or_null("Visual") as Polygon2D
+	if visual != null:
+		visual.color = Color("#f4d35e")
+
+func _compute_spacing_velocity(player_node: Node2D) -> Vector2:
+	if player_node == null:
+		return Vector2.ZERO
+	var to_player: Vector2 = player_node.global_position - global_position
+	var distance: float = to_player.length()
+	if distance < 1.0:
+		return Vector2.ZERO
+	var dir: Vector2 = to_player / distance
+	if distance > KEEP_DISTANCE_MAX:
+		return dir * speed * _slow_mult
+	if distance < KEEP_DISTANCE_MIN:
+		return -dir * speed * _slow_mult
+	return Vector2.ZERO
+
+func _is_player_in_range(player_node: Node2D, max_range: float) -> bool:
+	if player_node == null:
+		return false
+	return player_node.global_position.distance_to(global_position) <= max_range
+
+func _get_player_node() -> Node2D:
+	if not is_inside_tree():
+		return null
+	return get_tree().get_first_node_in_group("player") as Node2D

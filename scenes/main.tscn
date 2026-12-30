@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://byxubgvm6hcw8"]
+
+[ext_resource type="Script" uid="uid://1k3scjx6ltvf" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/room/room_manager.tscn" id="2_room_mgr"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/sticker_choice.tscn" id="4_choice"]
+
+[node name="Main" type="Node" unique_id=1270894097]
+process_mode = 3
+script = ExtResource("1_main")
+
+[node name="RoomManager" parent="." unique_id=767479620 instance=ExtResource("2_room_mgr")]
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=1994695654]
+process_mode = 3
+
+[node name="HUD" parent="UILayer" unique_id=1619621536 instance=ExtResource("3_hud")]
+layout_mode = 3
+
+[node name="StickerChoice" parent="UILayer" unique_id=1156854463 instance=ExtResource("4_choice")]
+layout_mode = 3

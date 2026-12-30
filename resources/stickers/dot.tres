@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="StickerDef" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/sticker_def.gd" id="1_sticker_def"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/stickers/sticker_dot.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_sticker_def")
+id = "dot"
+display_name = "点点贴纸"
+slot = "hand"
+shape = "round"
+thickness = 1
+stickiness = 1
+edge = 0
+durability = 3
+glue_cost = 1
+top_active = "triple_slap"
+bottom_passive = "fire_rate_up"
+color = Color(0.61, 0.36, 0.9, 1)
+icon = ExtResource("2_icon")

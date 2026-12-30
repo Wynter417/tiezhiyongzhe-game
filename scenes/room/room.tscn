@@ -1,0 +1,53 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/room/room.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/room/page.tscn" id="2_page"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_player"]
+[ext_resource type="Script" path="res://scripts/fx/sticker_fx_layer.gd" id="4_fx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h"]
+size = Vector2(1280, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v"]
+size = Vector2(24, 720)
+
+[node name="Room" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Page" parent="." instance=ExtResource("2_page")]
+
+[node name="Walls" type="StaticBody2D" parent="." groups=["terrain"]]
+collision_layer = 32
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="Walls"]
+position = Vector2(640, 12)
+shape = SubResource("RectangleShape2D_h")
+
+[node name="Bottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(640, 708)
+shape = SubResource("RectangleShape2D_h")
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(12, 360)
+shape = SubResource("RectangleShape2D_v")
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1268, 360)
+shape = SubResource("RectangleShape2D_v")
+
+[node name="PlayerFootFx" type="Node2D" parent="."]
+script = ExtResource("4_fx")
+layer_group = "player_foot_fx_layer"
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector2(640, 380)
+
+[node name="StickerFxLayer" type="Node2D" parent="."]
+script = ExtResource("4_fx")
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Projectiles" type="Node2D" parent="."]
+
+[node name="Pickups" type="Node2D" parent="."]
